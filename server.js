@@ -162,12 +162,10 @@ app.post("/api/upload", upload.single("file"), (req, res) => {
 app.post("/api/analyze_food", upload.none(), async (req, res) => {
   try {
     const { image_url } = req.body;
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-      return res.status(400).json({ error: "OPENAI_API_KEY not set" });
-    }
-
-    const openai = new OpenAI({ apiKey });
+    const openai = new OpenAI({
+      apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+      baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+    });
 
     const devDomain = process.env.REPLIT_DEV_DOMAIN;
     let fullImageUrl = image_url;
@@ -176,7 +174,7 @@ app.post("/api/analyze_food", upload.none(), async (req, res) => {
     }
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o",
+      model: "gpt-5.4",
       messages: [
         {
           role: "user",
