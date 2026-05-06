@@ -1,0 +1,30 @@
+{
+  "name": "DailyLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date"
+    },
+    "steps": {
+      "type": "number",
+      "description": "Total steps for the day"
+    },
+    "step_goal": {
+      "type": "number",
+      "description": "Step goal for the day"
+    },
+    "calorie_goal": {
+      "type": "number",
+      "description": "Calorie intake goal"
+    },
+    "water_glasses": {
+      "type": "number",
+      "description": "Glasses of water consumed"
+    }
+  },
+  "required": [
+    "date"
+  ]
+}

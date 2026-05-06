@@ -1,0 +1,46 @@
+{
+  "name": "Workout",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "walking",
+        "running",
+        "cycling",
+        "strength",
+        "yoga",
+        "swimming",
+        "hiit",
+        "other"
+      ],
+      "description": "Type of workout"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Duration in minutes"
+    },
+    "calories_burned": {
+      "type": "number",
+      "description": "Estimated calories burned"
+    },
+    "steps": {
+      "type": "number",
+      "description": "Steps taken during workout"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of workout"
+    }
+  },
+  "required": [
+    "type",
+    "duration_minutes",
+    "date"
+  ]
+}

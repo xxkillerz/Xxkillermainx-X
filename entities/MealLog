@@ -1,0 +1,50 @@
+{
+  "name": "MealLog",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the meal or food item"
+    },
+    "calories": {
+      "type": "number",
+      "description": "Calories in the meal"
+    },
+    "protein": {
+      "type": "number",
+      "description": "Protein in grams"
+    },
+    "carbs": {
+      "type": "number",
+      "description": "Carbs in grams"
+    },
+    "fat": {
+      "type": "number",
+      "description": "Fat in grams"
+    },
+    "meal_type": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "description": "Type of meal"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Photo of the food"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the meal"
+    }
+  },
+  "required": [
+    "name",
+    "calories",
+    "date"
+  ]
+}
